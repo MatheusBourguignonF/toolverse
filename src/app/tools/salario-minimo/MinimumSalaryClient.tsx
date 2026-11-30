@@ -51,7 +51,6 @@ export default function MinimumSalaryClient() {
 
   useEffect(() => {
     async function getSalary() {
-
       try {
         const response = await fetch("/api/salary");
 
@@ -113,18 +112,15 @@ export default function MinimumSalaryClient() {
             <p className="text-foreground font-bold">
               Carregando salário mínimo...
             </p>
-
           ) : error ? (
             <p className="text-red-400">{error}</p>
           ) : salary ? (
-
             <h2 className="text-foreground font-bold text-4xl">
               {Number(salary.valor).toLocaleString("pt-BR", {
                 style: "currency",
                 currency: "BRL",
               })}
             </h2>
-
           ) : (
             <p className="text-foreground">Nenhum dado encontrado.</p>
           )}
@@ -135,12 +131,20 @@ export default function MinimumSalaryClient() {
             <p className="text-xs">Por hora</p>
 
             <h3 className="font-bold">
-              {salary
-                ? (Number(salary.valor) / 220).toLocaleString("pt-BR", {
-                    style: "currency",
-                    currency: "BRL",
-                  })
-                : "Nenhum valor disponível"}
+              {loading ? (
+                <p className="text-foreground font-bold">
+                   Obtendo dados...
+                </p>
+              ) : error ? (
+                <p className="text-red-400">{error}</p>
+              ) : salary ? (
+                (Number(salary.valor) / 220).toLocaleString("pt-BR", {
+                  style: "currency",
+                  currency: "BRL",
+                })
+              ) : (
+                <p className="text-foreground">Nenhum dado encontrado.</p>
+              )}
             </h3>
           </div>
 
@@ -148,12 +152,20 @@ export default function MinimumSalaryClient() {
             <p className="text-xs">Por dia</p>
 
             <h3 className="font-bold">
-              {salary
-                ? (Number(salary.valor) / 30).toLocaleString("pt-BR", {
-                    style: "currency",
-                    currency: "BRL",
-                  })
-                : "Nenhum valor disponível"}
+              {loading ? (
+                <p className="text-foreground font-bold">
+                  Obtendo dados...
+                </p>
+              ) : error ? (
+                <p className="text-red-400">{error}</p>
+              ) : salary ? (
+                (Number(salary.valor) / 30).toLocaleString("pt-BR", {
+                  style: "currency",
+                  currency: "BRL",
+                })
+              ) : (
+                <p className="text-foreground">Nenhum dado encontrado.</p>
+              )}
             </h3>
           </div>
 
@@ -161,12 +173,20 @@ export default function MinimumSalaryClient() {
             <p className="text-xs">Por ano</p>
 
             <h3 className="font-bold">
-              {salary
-                ? (Number(salary.valor) * 12).toLocaleString("pt-BR", {
-                    style: "currency",
-                    currency: "BRL",
-                  })
-                : "Nenhum valor disponível"}
+              {loading ? (
+                <p className="text-foreground font-bold">
+                  Obtendo dados...
+                </p>
+              ) : error ? (
+                <p className="text-red-400">{error}</p>
+              ) : salary ? (
+                (Number(salary.valor) * 12).toLocaleString("pt-BR", {
+                  style: "currency",
+                  currency: "BRL",
+                })
+              ) : (
+                <p className="text-foreground">Nenhum dado encontrado.</p>
+              )}
             </h3>
           </div>
         </div>
@@ -175,13 +195,21 @@ export default function MinimumSalaryClient() {
           <table className="table-fixed">
             <thead>
               <tr className=" text-foreground rounded-lg text-xs sm:text-base">
-                <th className="w-1/4 px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">Data</th>
+                <th className="w-1/4 px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">
+                  Data
+                </th>
 
-                <th className="w-1/4 px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">Valor</th>
+                <th className="w-1/4 px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">
+                  Valor
+                </th>
 
-                <th className="w-1/4 px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">Diferença</th>
+                <th className="w-1/4 px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">
+                  Diferença
+                </th>
 
-                <th className="w-1/4 px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">Reajuste</th>
+                <th className="w-1/4 px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">
+                  Reajuste
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -189,8 +217,8 @@ export default function MinimumSalaryClient() {
                 ?.slice()
                 .reverse()
                 .filter((salary) => {
-                  const [day, month, year] = salary.data.split("/").map(Number)
-                  return year > 1994 || (year === 1994 && month >= 7)
+                  const [day, month, year] = salary.data.split("/").map(Number);
+                  return year > 1994 || (year === 1994 && month >= 7);
                 })
                 .map((salary, index, array) => {
                   return (
@@ -198,7 +226,9 @@ export default function MinimumSalaryClient() {
                       className={`text-foreground text-xs sm:text-base border-t border-muted/30 ${index === 0 ? "bg-card-hover" : ""}`}
                       key={salary.data}
                     >
-                      <td className="px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">{salary.data}</td>
+                      <td className="px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">
+                        {salary.data}
+                      </td>
 
                       <td className="px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">
                         {Number(salary.valor).toLocaleString("pt-BR", {
@@ -208,14 +238,18 @@ export default function MinimumSalaryClient() {
                       </td>
 
                       <td className="px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">
-                        {index === array.length - 1 ? "-" : Number(salary.difference).toLocaleString("pt-BR", {
-                          style: "currency",
-                          currency: "BRL",
-                        })}
+                        {index === array.length - 1
+                          ? "-"
+                          : Number(salary.difference).toLocaleString("pt-BR", {
+                              style: "currency",
+                              currency: "BRL",
+                            })}
                       </td>
-                      
+
                       <td className="px-2 py-2 sm:px-4 sm:py-4 lg:px-6 text-center">
-                        {index === array.length - 1 ? "-" : `${salary.readjust.toFixed(2).replace(".",",")}%`}
+                        {index === array.length - 1
+                          ? "-"
+                          : `${salary.readjust.toFixed(2).replace(".", ",")}%`}
                       </td>
                     </tr>
                   );
