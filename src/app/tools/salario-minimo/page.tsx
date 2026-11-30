@@ -4,26 +4,23 @@ import MinimumSalaryClient from "./MinimumSalaryClient";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Ordenar Texto em Ordem Alfabética | ToolVerse",
+  title: "Consultar valor do salário mínimo atual | ToolVerse",
   description:
-    "Organize listas e textos em ordem alfabética de maneira rápida e gratuita.",
+    "Consulte o valor do salário mínimo atual e veja o histórico de reajustes.",
   keywords: [
     "ferramenta",
     "online",
     "utilitário",
-    "ordenar texto em ordem alfabética",
-    "ordem alfabética",
-    "organizar lista em ordem alfabética",
-    "ordenar palavras",
-    "ordenar lista",
-    "ferramenta de ordenação de texto",
+    "consultar valor do salário mínimo atual",
+    "consultar histórico de reajustes do salário mínimo",
+    "ferramenta de consulta de salário mínimo",
   ],
   openGraph: {
-    title: "Ordenar Texto em Ordem Alfabética | ToolVerse",
+    title: "Consultar valor do salário mínimo atual | ToolVerse",
     description:
-      "Organize listas e textos em ordem alfabética de maneira rápida e gratuita.",
+      "Consulte o valor do salário mínimo atual e veja o histórico de reajustes.",
     type: "website",
-    url: "https://toolverse-phi.vercel.app/tools/ordem-alfabetica",
+    url: "https://toolverse-phi.vercel.app/tools/salario-minimo",
     images: [
       {
         url: "/image/homepage.png",
@@ -33,14 +30,14 @@ export const metadata: Metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "Ordenar Texto em Ordem Alfabética | ToolVerse",
+    title: "Consultar valor do salário mínimo atual | ToolVerse",
     description:
-      "Organize listas e textos em ordem alfabética de maneira rápida e gratuita.",
+      "Consulte o valor do salário mínimo atual e veja o histórico de reajustes.",
     images: "/image/homepage.png",
   },
 
   alternates: {
-    canonical: "https://toolverse-phi.vercel.app/tools/ordem-alfabetica",
+    canonical: "https://toolverse-phi.vercel.app/tools/salario-minimo",
   },
 };
 
