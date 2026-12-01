@@ -105,7 +105,7 @@ export default function MinimumSalaryClient() {
       </section>
 
       <section className="flex flex-col items-center gap-10">
-        <div className="border border-muted/30 rounded-lg p-4 px-12 sm:px-25 flex flex-col justify-center items-center">
+        <div className="border border-muted/30 rounded-lg p-4 px-8 sm:px-25 flex flex-col justify-center items-center">
           <h3 className="text-foreground">Salário mínimo atual</h3>
 
           {loading ? (
@@ -113,7 +113,7 @@ export default function MinimumSalaryClient() {
               Carregando salário mínimo...
             </p>
           ) : error ? (
-            <p className="text-red-400">{error}</p>
+            <p className="text-red-400 text-xs text-center font-bold lg:text-base">{error}</p>
           ) : salary ? (
             <h2 className="text-foreground font-bold text-4xl">
               {Number(salary.valor).toLocaleString("pt-BR", {
@@ -126,17 +126,20 @@ export default function MinimumSalaryClient() {
           )}
         </div>
 
-        <div className="text-foreground grid grid-cols-2 gap-5 sm:grid-cols-3">
-          <div className="border border-muted/30 rounded-lg p-4 text-center">
+        <div className="text-foreground grid grid-cols-2 gap-4 sm:grid-cols-3 px-2">
+          <div className="border border-muted/30 rounded-lg p-4 flex justify-center flex-col gap-2 text-center">
             <p className="text-xs">Por hora</p>
 
             <h3 className="font-bold">
               {loading ? (
-                <p className="text-foreground font-bold">
-                   Obtendo dados...
-                </p>
+                <p className="text-foreground font-bold">Obtendo dados...</p>
               ) : error ? (
-                <p className="text-red-400">{error}</p>
+                <p
+                  className="text-red-400 text-xs lg:text-base
+                "
+                >
+                  {error}
+                </p>
               ) : salary ? (
                 (Number(salary.valor) / 220).toLocaleString("pt-BR", {
                   style: "currency",
@@ -148,16 +151,14 @@ export default function MinimumSalaryClient() {
             </h3>
           </div>
 
-          <div className="border border-muted/30 rounded-lg p-4 text-center">
+          <div className="border border-muted/30 rounded-lg p-4 flex justify-center flex-col gap-2 text-center">
             <p className="text-xs">Por dia</p>
 
             <h3 className="font-bold">
               {loading ? (
-                <p className="text-foreground font-bold">
-                  Obtendo dados...
-                </p>
+                <p className="text-foreground font-bold">Obtendo dados...</p>
               ) : error ? (
-                <p className="text-red-400">{error}</p>
+                <p className="text-red-400 text-xs lg:text-base">{error}</p>
               ) : salary ? (
                 (Number(salary.valor) / 30).toLocaleString("pt-BR", {
                   style: "currency",
@@ -169,16 +170,14 @@ export default function MinimumSalaryClient() {
             </h3>
           </div>
 
-          <div className="border border-muted/30 rounded-lg p-4 text-center col-span-2 sm:col-span-1 justify-self-center">
+          <div className="border border-muted/30 rounded-lg p-4 flex justify-center flex-col gap-2 text-center col-span-2 sm:col-span-1 justify-self-center">
             <p className="text-xs">Por ano</p>
 
             <h3 className="font-bold">
               {loading ? (
-                <p className="text-foreground font-bold">
-                  Obtendo dados...
-                </p>
+                <p className="text-foreground font-bold">Obtendo dados...</p>
               ) : error ? (
-                <p className="text-red-400">{error}</p>
+                <p className="text-red-400 text-xs lg:text-base">{error}</p>
               ) : salary ? (
                 (Number(salary.valor) * 12).toLocaleString("pt-BR", {
                   style: "currency",
